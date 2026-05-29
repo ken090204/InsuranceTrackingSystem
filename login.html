@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Student Insurance Tracking System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="auth-body">
+  <div class="top-bar">
+    <div class="top-bar-left">Eastern Visayas State University - Ormoc City Campus</div>
+    <div class="top-bar-right">
+      <a href="login.html">Login</a>
+      <span>|</span>
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <a href="login.html" class="auth-tab active">Sign In</a>
+        <a href="register.html" class="auth-tab">Register</a>
+      </div>
+      <div class="auth-content">
+        <h2 class="auth-title">Insurance Tracking Portal</h2>
+        <div id="alert-box"></div>
+        <form class="auth-form" id="login-form">
+          <div class="form-group full-width">
+            <label for="identifier">Email or Username <span class="required">*</span></label>
+            <input type="text" id="identifier" placeholder="Enter email or username" required autocomplete="username">
+          </div>
+          <div class="form-group full-width">
+            <label for="password">Password <span class="required">*</span></label>
+            <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+          <div class="form-row form-footer">
+            <label class="copy-checkbox">
+              <input type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit" id="submit-btn">SIGN IN</button>
+          <p class="auth-note muted small-text">
+            By using this service, you agree to the university online services terms and privacy statement.
+          </p>
+          <p class="auth-footer-text">
+            Don't have an account? <a href="register.html" class="auth-link">Register here</a><br>
+            <a href="index.html" class="auth-link muted">← Back to home</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const alertBox = document.getElementById('alert-box');
+      setLoading(btn, true);
+      try {
+        const res = await API.post('/auth/login', {
+          identifier: document.getElementById('identifier').value.trim(),
+          password: document.getElementById('password').value,
+        });
+        window.location.href = '/InsuranceTrackingSystem/' + (res.data.redirect || 'student/dashboard.html');
+      } catch (err) {
+        showAlert(alertBox, err.message || 'Login failed.', 'danger');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+</html>
